@@ -1,0 +1,123 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "LC3 Assembly",
+	"scopeName": "source.lc3asm",
+
+	"patterns": [
+		{ "include": "#comments" },
+		{ "include": "#strings" },
+		{ "include": "#numbers" },
+		{ "include": "#registers" },
+		{ "include": "#keywords" },
+		{ "include": "#labels" },
+		{ "include": "#punctuation" }
+	],
+
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.semicolon.lc3asm",
+					"match": ";.*$"
+				}
+			]
+		},
+
+		"strings": {
+			"name": "string.quoted.double.lc3asm",
+			"begin": "\"",
+			"end": "(?<!\\\\)\"",
+			"patterns": [
+				{
+					"name": "constant.character.escape.lc3asm",
+					"match": "\\\\."
+				},
+				{
+					"name": "invalid.illegal.escape.lc3asm",
+					"match": "\\\\[^\"\\\\nrt]"
+				}
+			]
+		},
+
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.dec.lc3asm",
+					"match": "#-?[0-9]+"
+				},
+				{
+					"name": "constant.numeric.hex.lc3asm",
+					"match": "(?i)\\b0?x[0-9a-f]{1,4}\\b"
+				}
+			]
+		},
+
+		"registers": {
+			"patterns": [
+				{
+					"name": "variable.register.lc3asm",
+					"match": "\\b[rR][0-7]\\b"
+				}
+			]
+		},
+
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.lc3asm",
+					"match": "(?i)\\b(br|brn|brz|brp|brnz|brnp|brzp|brnzp|jmp|ret|jsr|jsrr|rti|push|pop|call|rets)\\b"
+				},
+				{
+					"name": "support.other.lc3asm",
+					"match": "(?i)\\b(trap|getc|out|puts|in|halt|putn|reg|chat|getp|setp|getb|setb|geth)\\b"
+				},
+				{
+					"name": "entity.name.function.logimaths.lc3asm",
+					"match": "(?i)\\b(not|and|add)\\b"
+				},
+				{
+					"name": "storage.operation.datamv.lc3asm",
+					"match": "(?i)\\b(ld|ldr|ldi|st|str|sti|lea)\\b"
+				},
+				{
+					"name": "keyword.pseudoop.lc3asm",
+					"match": "(?i)\\.(orig|fill|blkw|stringz|end)\\b"
+				},
+				{
+					"name": "keyword.preprocessor.lc3asm",
+					"match": "(?i)\\b(alias|macro|import|export)\\b"
+				},
+				{
+					"name": "meta.preprocessor.lc3asm",
+					"match": "(?i)^#(include|subroutine)\\b"
+				}
+			]
+		},
+
+		"labels": {
+			"patterns": [
+				{
+					"name": "entity.name.label.definition.lc3asm",
+					"match": "^[A-Za-z_][A-Za-z0-9_]*:?"
+				},
+				{
+					"name": "entity.name.label.lc3asm",
+					"match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+				}
+			]
+		},
+
+		"punctuation": {
+			"patterns": [
+				{
+					"name": "punctuation.separator.comma.lc3asm",
+					"match": ","
+				},
+				{
+					"name": "punctuation.definition.label.lc3asm",
+					"match": ":"
+				}
+			]
+		}
+	}
+}

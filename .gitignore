@@ -1,0 +1,6 @@
+# output
+*.vsix
+
+# assets
+*.af
+*.af~lock~

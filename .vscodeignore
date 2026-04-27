@@ -1,0 +1,10 @@
+# ignore everything
+**
+
+# extension content
+!package.json
+!README.md
+!LICENSE
+!language-configuration.json
+!lc3asm.tmLanguage.json
+!icon.png

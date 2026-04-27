@@ -1,0 +1,36 @@
+{
+	"name": "lc3-assembly-syntax",
+	"displayName": "LC-3 Assembly Syntax",
+	"description": "Syntax highlighting for LC-3 Assembly",
+	"version": "0.1.0",
+	"repository": "https://github.com/twhlynch/lc3-assembly-syntax",
+	"publisher": "twhlynch",
+	"icon": "icon.png",
+	"engines": {
+		"vscode": "^1.116.0"
+	},
+	"contributes": {
+		"languages": [
+			{
+				"id": "lc3asm",
+				"aliases": [
+					"LC3 Assembly",
+					"lc3asm"
+				],
+				"extensions": [
+					".asm",
+					".s",
+					".lc3"
+				],
+				"configuration": "./language-configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "lc3asm",
+				"scopeName": "source.lc3asm",
+				"path": "./lc3asm.tmLanguage.json"
+			}
+		]
+	}
+}
